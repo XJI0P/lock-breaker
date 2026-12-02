@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ================= SEO: базовые ================= -->
+  <title>Gothic 1 Remake Lockpick Calculator — Combination Solver</title>
+  <meta name="description" content="Free online lockpick calculator for Gothic 1 Remake. Finds the shortest sequence of parallel plate shifts with links. Instant solution, no registration.">
+  <meta name="keywords" content="gothic 1 remake lockpick, gothic lockpick calculator, lock breaker gothic, gothic 1 r lock, gothic lock puzzle, parallel plates solver, gothic remake lockpick, how to pick locks gothic 1 remake, lockpick solver gothic, gothic lock combination">
+  <meta name="author" content="xji0p">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#1a1613">
+  <link rel="canonical" href="https://xji0p.github.io/lock-breaker/en/">
+  <link rel="alternate" hreflang="ru" href="https://xji0p.github.io/lock-breaker/">
+  <link rel="alternate" hreflang="en" href="https://xji0p.github.io/lock-breaker/en/">
+  <link rel="alternate" hreflang="zh" href="https://xji0p.github.io/lock-breaker/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://xji0p.github.io/lock-breaker/">
+
+  <!-- ================= Open Graph ================= -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lock Breaker — Lockpick Calculator">
+  <meta property="og:title" content="Gothic 1 Remake Lockpick Calculator">
+  <meta property="og:description" content="Find the shortest plate-shift combination with links. Free online tool for Gothic 1 Remake.">
+  <meta property="og:url" content="https://xji0p.github.io/lock-breaker/en/">
+  <meta property="og:locale" content="en_US">
+
+  <!-- ================= Twitter Card ================= -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Gothic 1 Remake Lockpick Calculator">
+  <meta name="twitter:description" content="Shortest sequence of parallel plate shifts with links.">
+
+  <!-- ================= Мобильные ================= -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lock Breaker">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- ================= Иконка ================= -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+
+  <!-- ================= Schema.org ================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gothic 1 Remake Lockpick Calculator",
+    "alternateName": "Lock Breaker",
+    "url": "https://xji0p.github.io/lock-breaker/en/",
+    "description": "Online combination calculator for lockpicking in Gothic 1 Remake. Finds the shortest sequence of parallel plate shifts with links.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "inLanguage": "en",
+    "author": { "@type": "Person", "name": "xji0p", "url": "https://github.com/xji0p" }
+  }
+  </script>
+
+<style>
+  :root {
+    --bg: #1a1613;
+    --panel: #2a221c;
+    --metal: #6b5d4f;
+    --metal-dark: #4a3f35;
+    --metal-light: #8a7a68;
+    --hole: #0d0a08;
+    --pin: #c9a86a;
+    --accent: #d4a24e;
+    --text: #e8dcc8;
+    --danger: #b84a3a;
+    --ok: #6a9a5a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 50% 20%, #2a221c 0%, #0d0a08 80%);
+    color: var(--text);
+    font-family: "Georgia", "Times New Roman", serif;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 30px; letter-spacing: 2px; color: var(--accent);
+    text-shadow: 0 0 12px rgba(212,162,78,0.4);
+    margin: 0 0 6px;
+  }
+  .subtitle { font-size: 15px; color: #9a8a76; margin-bottom: 16px; font-style: italic; }
+
+  /* Language switcher */
+  .lang-switch {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    gap: 4px;
+    z-index: 100;
+  }
+  .lang-switch a {
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: rgba(42,34,28,0.9);
+    border: 1px solid #4a3f35;
+    color: #b8a890;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .lang-switch a:hover { border-color: var(--accent); color: var(--text); }
+  .lang-switch a.active {
+    background: linear-gradient(180deg, #8a6a30, #6b4f20);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 1200px;
+    align-items: center;
+  }
+  .two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+  @media (max-width: 800px) { .two-cols { grid-template-columns: 1fr; } }
+
+  .lock-frame {
+    background: linear-gradient(180deg, #3a3028, #1f1915);
+    border: 3px solid #4a3f35; border-radius: 10px;
+    padding: 16px 10px;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 6px 18px rgba(0,0,0,0.6);
+    position: relative; overflow: hidden;
+  }
+  .lock-title {
+    text-align: center; font-size: 14px; letter-spacing: 3px;
+    color: #8a7a68; text-transform: uppercase; margin-bottom: 10px;
+  }
+
+  .dir-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 4px;
+    margin-left: 4px; vertical-align: middle; line-height: 1;
+  }
+  .dir-box svg { display: block; }
+  .dir-box.dir-right { background: #2a4a2a; color: #a8e0a8; border: 1px solid #6a9a5a; }
+  .dir-box.dir-left  { background: #4a1a1a; color: #e88a7a; border: 1px solid #b84a3a; }
+
+  .count-buttons { display: inline-flex; gap: 4px; }
+  .count-buttons button {
+    min-width: 42px; height: 38px; padding: 0;
+    font-size: 15px; font-weight: 600; border-radius: 5px;
+    background: #241d17; border: 1px solid #3a3028; color: #8a7a68;
+    cursor: pointer; transition: all 0.12s; margin: 0;
+  }
+  .count-buttons button:hover { border-color: var(--accent); color: var(--text); }
+  .count-buttons button.active {
+    background: linear-gradient(180deg, #8a6a30, #6b4f20);
+    border-color: var(--accent); color: #fff;
+    box-shadow: 0 0 8px rgba(212,162,78,0.5);
+  }
+
+  .center-col {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 16px; width: 100%;
+  }
+  .center-col .panel { width: 100%; max-width: 760px; margin-bottom: 0; }
+
+  .plate-row {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; padding: 4px 0;
+  }
+  .plate-label {
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 30px; text-align: center; font-size: 14px; color: #8a7a68;
+    z-index: 10; background: rgba(26,20,16,0.7);
+    border-radius: 3px; padding: 3px 0;
+  }
+  .plate {
+    position: relative; height: 38px; width: 66%;
+    max-width: 462px; min-width: 300px;
+    background: linear-gradient(180deg, var(--metal-light), var(--metal) 40%, var(--metal-dark));
+    border-radius: 6px; border: 1px solid #3a3028;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 2px 4px rgba(0,0,0,0.5);
+    overflow: visible; transition: transform 0.18s ease-out; margin: 0 auto;
+  }
+  .plate .holes {
+    display: flex; justify-content: center; gap: 28px;
+    position: absolute; inset: 0; align-items: center;
+  }
+  .hole {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #1a1410, var(--hole) 70%);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
+    cursor: pointer; transition: box-shadow 0.15s, transform 0.1s;
+  }
+  .hole:hover { box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 0 8px 3px rgba(212,162,78,0.6); }
+  .hole:active { transform: scale(0.9); }
+  .hole.on-pin {
+    box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 0 12px 4px rgba(201,168,106,0.85);
+    border: 1px solid var(--pin);
+  }
+
+  .axis {
+    position: absolute; top: 0; bottom: 0; width: 0;
+    left: 50%; transform: translateX(-50%);
+    border-left: 2px dashed rgba(201,168,106,0.25); pointer-events: none;
+  }
+
+  .panel {
+    background: var(--panel); border: 1px solid #4a3f35;
+    border-radius: 8px; padding: 14px; margin-bottom: 14px;
+  }
+  .panel h2 {
+    font-size: 16px; letter-spacing: 1px; color: var(--accent);
+    margin: 0 0 10px; text-transform: uppercase;
+    border-bottom: 1px solid #4a3f35; padding-bottom: 6px;
+  }
+  label { font-size: 15px; color: #b8a890; }
+  button {
+    background: linear-gradient(180deg, #5a4a3a, #3a3028);
+    color: var(--text); border: 1px solid #6b5d4f;
+    border-radius: 5px; padding: 9px 16px;
+    font-family: inherit; font-size: 15px; cursor: pointer;
+    transition: filter 0.15s, transform 0.05s;
+    margin: 3px 4px 3px 0;
+  }
+  button:hover { filter: brightness(1.2); }
+  button:active { transform: translateY(1px); }
+  button.primary { background: linear-gradient(180deg, #8a6a30, #6b4f20); border-color: var(--accent); }
+  button.danger { background: linear-gradient(180deg, #8a3a2a, #5a2418); border-color: var(--danger); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .pos-row { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .pos-row .plate-name { width: 28px; font-size: 14px; color: #8a7a68; text-align: center; }
+  .pos-btn {
+    width: 42px; height: 38px; padding: 0; margin: 0;
+    font-size: 15px; border-radius: 5px;
+    background: #241d17; border: 1px solid #3a3028; color: #6a5a48;
+    cursor: pointer; transition: all 0.12s;
+  }
+  .pos-btn:hover { border-color: var(--accent); color: var(--text); }
+  .pos-btn.active {
+    background: linear-gradient(180deg, #8a6a30, #6b4f20);
+    border-color: var(--accent); color: #fff;
+    box-shadow: 0 0 8px rgba(212,162,78,0.5);
+  }
+
+  .matrix-scroll { overflow-x: auto; }
+  table.matrix { border-collapse: collapse; margin-top: 6px; }
+  table.matrix th, table.matrix td {
+    border: 1px solid #4a3f35; padding: 2px; text-align: center;
+    font-size: 13px; color: #b8a890;
+  }
+  table.matrix th { background: #2a221c; font-weight: normal; }
+  table.matrix td { background: #1a1410; }
+  .cell-btn {
+    width: 42px; height: 38px;
+    border: 1px solid #4a3f35; border-radius: 6px;
+    background: linear-gradient(180deg, #221a12, #1a140f);
+    cursor: pointer; color: #8a7a68; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1; font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.03);
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .cell-btn .arrow { display: block; line-height: 0; }
+  .cell-btn .arrow svg { display: block; }
+  .cell-btn:hover { border-color: var(--accent); }
+  .cell-btn.sync {
+    background: linear-gradient(180deg, rgba(74,124,63,.55), rgba(74,124,63,.28));
+    border-color: #4a7c3f; color: #d6e8cc;
+  }
+  .cell-btn.sync:hover:not(:disabled) {
+    background: linear-gradient(180deg, rgba(74,124,63,.7), rgba(74,124,63,.4));
+  }
+  .cell-btn.async {
+    background: linear-gradient(180deg, rgba(143,59,46,.55), rgba(143,59,46,.28));
+    border-color: #8f3b2e; color: #f0d6cc;
+  }
+  .cell-btn.async:hover:not(:disabled) {
+    background: linear-gradient(180deg, rgba(143,59,46,.7), rgba(143,59,46,.4));
+  }
+  .cell-btn.self { background: #1a1410; color: #3a3028; cursor: default; }
+
+  .result-list { list-style: none; padding: 0; margin: 8px 0 0; }
+  .result-list li {
+    background: #241d17; border-left: 3px solid var(--accent);
+    padding: 8px 11px; margin-bottom: 6px; font-size: 15px;
+    border-radius: 0 4px 4px 0;
+  }
+  .result-list li .step-num { color: var(--accent); font-weight: bold; margin-right: 6px; }
+  .stats { font-size: 14px; color: #9a8a76; margin-top: 8px; }
+  .stats b { color: var(--text); }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 10px;
+    font-size: 12px; background: #3a3028; color: #b8a890; margin-left: 6px;
+  }
+  .badge.ok { background: #2a4a2a; color: #a8e0a8; }
+  .badge.fail { background: #4a1a1a; color: #e88a7a; }
+
+  .hint { font-size: 13px; color: #7a6a58; margin-top: 6px; line-height: 1.45; }
+  .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+
+  @media (max-width: 600px) {
+    .pos-btn { width: 34px; height: 32px; font-size: 13px; }
+    .cell-btn { width: 34px; height: 32px; }
+    .count-buttons button { min-width: 34px; height: 32px; font-size: 13px; }
+    .pos-row { gap: 4px; }
+    .pos-row .plate-name { width: 22px; font-size: 12px; }
+    .plate { min-width: 260px; }
+    .plate .holes { gap: 20px; }
+    .hole { width: 16px; height: 16px; }
+    .plate-label { font-size: 12px; width: 22px; }
+    table.matrix th, table.matrix td { font-size: 11px; }
+    .lang-switch { top: 8px; right: 8px; }
+    .lang-switch a { padding: 3px 7px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-switch">
+  <a href="/lock-breaker/">RU</a>
+  <a href="/lock-breaker/en/" class="active">EN</a>
+  <a href="/lock-breaker/zh/">中文</a>
+</div>
+
+<h1>Lockpick Calculator</h1>
+<div class="subtitle">Inspired by lockpicking in Gothic 1 Remake</div>
+
+<div class="layout">
+  <!-- Lock -->
+  <div class="panel" style="width:100%; max-width:1200px;">
+    <h2>Lock</h2>
+    <div class="flex-row" style="margin-bottom:10px;">
+      <label>Plates:</label>
+      <div class="count-buttons" id="countButtons">
+        <button data-count="4">4</button>
+        <button data-count="5" class="active">5</button>
+        <button data-count="6">6</button>
+        <button data-count="7">7</button>
+      </div>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="lock-frame">
+      <div class="lock-title">Mechanism</div>
+      <div id="platesWrap" class="plates-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Two columns: positions left, links right -->
+  <div class="two-cols">
+    <div class="panel">
+      <h2>Plate positions</h2>
+      <div class="hint" style="margin-bottom:8px;">
+        Tap a button to move the plate to the selected hole (links respected). You can also tap holes on the plates directly.
+      </div>
+      <div id="positionsPanel"></div>
+      <div class="flex-row" style="margin-top:10px;">
+        <button id="btnResetPos" class="danger">Reset positions</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Plate links</h2>
+      <div class="hint" style="margin-bottom:8px;">
+        Row — initiator, column — driven plate.<br>
+        Click a cell: <b>none → sync → async → none</b>.<br>
+        The driven plate does not pass movement further.
+      </div>
+      <div class="matrix-scroll">
+        <table class="matrix" id="matrixTable"></table>
+      </div>
+      <div class="flex-row" style="margin-top:10px;">
+        <button id="btnClearLinks" class="danger">Reset links</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calculation and result — centered, stacked -->
+  <div class="center-col">
+    <div class="panel">
+      <h2>Calculation</h2>
+      <div class="flex-row">
+        <button id="btnSolve" class="primary">Calculate</button>
+        <button id="btnStop" class="danger" disabled>Stop</button>
+      </div>
+      <div class="stats" id="stats">
+        Time: <b id="statTime">0.00</b> s &nbsp;|&nbsp;
+        States: <b id="statCount">0</b> &nbsp;|&nbsp;
+        <span id="statStatus" class="badge">idle</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Solution</h2>
+      <div id="resultBox">
+        <div class="hint">Press "Calculate" to find the shortest combination.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const HOLES = 7;
+const CENTER = 4;
+
+const SVG_ARROW_RIGHT_SMALL =
+  '<svg viewBox="0 0 24 24" width="15" height="15">' +
+  '<path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="3" ' +
+  'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const SVG_ARROW_LEFT_SMALL =
+  '<svg viewBox="0 0 24 24" width="15" height="15">' +
+  '<path d="M20 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="3" ' +
+  'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const SVG_ARROW_RIGHT_BIG =
+  '<svg viewBox="0 0 24 24" width="20" height="20">' +
+  '<path d="M4 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="3" ' +
+  'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const SVG_ARROW_LEFT_BIG =
+  '<svg viewBox="0 0 24 24" width="20" height="20">' +
+  '<path d="M20 12H6M11 6l-6 6 6 6" stroke="currentColor" stroke-width="3" ' +
+  'fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+let state = {
+  plateCount: 5,
+  pos: [],
+  links: [],
+  solving: false,
+  stopFlag: false
+};
+
+function initLinks(n) {
+  const m = [];
+  for (let i = 0; i < n; i++) m.push(new Array(n).fill(0));
+  return m;
+}
+
+function tryMove(pos, links, initiator, delta) {
+  const n = pos.length;
+  const newPos = pos.slice();
+  const initNew = pos[initiator] + delta;
+  if (initNew < 1 || initNew > HOLES) return null;
+  newPos[initiator] = initNew;
+  for (let j = 0; j < n; j++) {
+    if (j === initiator) continue;
+    const type = links[initiator][j];
+    if (type === 0) continue;
+    const d = delta * (type === 1 ? 1 : -1);
+    const np = pos[j] + d;
+    if (np < 1 || np > HOLES) return null;
+    newPos[j] = np;
+  }
+  return newPos;
+}
+
+function isSolved(pos) {
+  return pos.every(p => p === CENTER);
+}
+
+class MinHeap {
+  constructor() { this.a = []; }
+  get size() { return this.a.length; }
+  push(x) {
+    const a = this.a;
+    a.push(x);
+    let i = a.length - 1;
+    while (i > 0) {
+      const p = (i - 1) >> 1;
+      if (this.cmp(a[p], a[i]) <= 0) break;
+      const t = a[p]; a[p] = a[i]; a[i] = t;
+      i = p;
+    }
+  }
+  pop() {
+    const a = this.a;
+    if (!a.length) return null;
+    const top = a[0];
+    const last = a.pop();
+    if (a.length) {
+      a[0] = last;
+      let i = 0;
+      for (;;) {
+        const l = 2 * i + 1, r = 2 * i + 2;
+        let m = i;
+        if (l < a.length && this.cmp(a[l], a[m]) < 0) m = l;
+        if (r < a.length && this.cmp(a[r], a[m]) < 0) m = r;
+        if (m === i) break;
+        const t = a[m]; a[m] = a[i]; a[i] = t;
+        i = m;
+      }
+    }
+    return top;
+  }
+  cmp(x, y) {
+    if (x.groups !== y.groups) return x.groups - y.groups;
+    return x.shifts - y.shifts;
+  }
+}
+
+const CHUNK_NODES = 500;
+const MAX_MEMORY = 2000000;
+const MAX_TIME_MS = 30000;
+
+let activeSearch = null;
+
+function reconstructPath(foundNode) {
+  const path = [];
+  let cur = foundNode;
+  while (cur.parent) {
+    path.unshift(cur.move);
+    cur = cur.parent;
+  }
+  const groups = [];
+  for (const step of path) {
+    const last = groups[groups.length - 1];
+    if (last && last.plate === step.plate) last.steps.push(step.delta);
+    else groups.push({ plate: step.plate, steps: [step.delta] });
+  }
+  return { path: path, groups: groups };
+}
+
+function encodeState(positions, lastPlate, n) {
+  let code = 0;
+  for (let i = 0; i < n; i++) {
+    code = code * 7 + (positions[i] - 1);
+  }
+  return code * 8 + (lastPlate + 1);
+}
+
+function startSolve() {
+  if (state.solving) return;
+  state.solving = true;
+  state.stopFlag = false;
+  updateSolveButtonState();
+  setStatus('searching…', '');
+  document.getElementById('resultBox').innerHTML = '<div class="hint">Searching…</div>';
+  document.getElementById('statCount').textContent = '0';
+  startTimer();
+
+  if (isSolved(state.pos)) {
+    finishSolve({ path: [], groups: [] }, 'solved');
+    return;
+  }
+
+  const n = state.pos.length;
+  const startCode = encodeState(state.pos, -1, n);
+  const startNode = {
+    positions: state.pos.slice(),
+    lastPlate: -1,
+    groups: 0,
+    shifts: 0,
+    parent: null,
+    move: null,
+    code: startCode
+  };
+
+  activeSearch = {
+    heap: new MinHeap(),
+    best: new Map(),
+    processed: 0,
+    startTime: performance.now(),
+    foundNode: null,
+    timer: null
+  };
+  activeSearch.heap.push(startNode);
+  activeSearch.best.set(startCode, startNode);
+
+  scheduleChunk();
+}
+
+function scheduleChunk() {
+  if (!activeSearch) return;
+  activeSearch.timer = setTimeout(runChunk, 0);
+}
+
+function runChunk() {
+  if (!activeSearch) return;
+  const s = activeSearch;
+  const n = state.pos.length;
+
+  let processedThisTick = 0;
+  while (s.heap.size > 0 && processedThisTick < CHUNK_NODES) {
+    if (state.stopFlag) { finishSolve(null, 'stopped'); return; }
+    if (s.best.size > MAX_MEMORY) { finishSolve(null, 'memory'); return; }
+    if (performance.now() - s.startTime > MAX_TIME_MS) { finishSolve(null, 'timeout'); return; }
+
+    const node = s.heap.pop();
+    if (s.best.get(node.code) !== node) continue;
+    s.processed++;
+    processedThisTick++;
+
+    if (isSolved(node.positions)) {
+      s.foundNode = node;
+      break;
+    }
+
+    for (let i = 0; i < n; i++) {
+      for (const dir of [-1, 1]) {
+        if (node.move && node.move.plate === i && node.move.delta === -dir) continue;
+
+        const next = tryMove(node.positions, state.links, i, dir);
+        if (!next) continue;
+
+        const isContinue = (node.lastPlate === i);
+        const nextGroups = isContinue ? node.groups : node.groups + 1;
+        const nextShifts = node.shifts + 1;
+
+        const nextCode = encodeState(next, i, n);
+        const prev = s.best.get(nextCode);
+
+        if (prev) {
+          if (prev.groups < nextGroups) continue;
+          if (prev.groups === nextGroups && prev.shifts <= nextShifts) continue;
+        }
+
+        const nextNode = {
+          positions: next,
+          lastPlate: i,
+          groups: nextGroups,
+          shifts: nextShifts,
+          parent: node,
+          move: { plate: i, delta: dir },
+          code: nextCode
+        };
+        s.best.set(nextCode, nextNode);
+        s.heap.push(nextNode);
+      }
+    }
+  }
+
+  updateStats(s.processed);
+
+  if (s.foundNode) {
+    const res = reconstructPath(s.foundNode);
+    finishSolve(res, 'solved');
+    return;
+  }
+  if (state.stopFlag) { finishSolve(null, 'stopped'); return; }
+  if (s.best.size > MAX_MEMORY) { finishSolve(null, 'memory'); return; }
+  if (performance.now() - s.startTime > MAX_TIME_MS) { finishSolve(null, 'timeout'); return; }
+  if (s.heap.size === 0) { finishSolve(null, 'exhausted'); return; }
+
+  scheduleChunk();
+}
+
+function finishSolve(res, reason) {
+  const s = activeSearch;
+  if (s && s.timer) clearTimeout(s.timer);
+  activeSearch = null;
+  stopTimer();
+  state.solving = false;
+  updateSolveButtonState();
+
+  if (reason === 'solved') {
+    setStatus('done', 'ok');
+    renderResult(res ? res.groups : []);
+    return;
+  }
+  if (reason === 'stopped') {
+    setStatus('stopped', 'fail');
+    document.getElementById('resultBox').innerHTML =
+      '<div class="hint" style="color:#e8c878;">Calculation stopped by user.</div>';
+    return;
+  }
+  if (reason === 'timeout') {
+    setStatus('timeout', 'fail');
+    document.getElementById('resultBox').innerHTML =
+      '<div class="hint" style="color:#e8c878;">Search stopped by timeout (30 s). Try reducing plate count or simplifying links.</div>';
+    return;
+  }
+  if (reason === 'memory') {
+    setStatus('limit', 'fail');
+    document.getElementById('resultBox').innerHTML =
+      '<div class="hint" style="color:#e8c878;">Search stopped: memory limit exceeded (2,000,000 states).</div>';
+    return;
+  }
+  setStatus('not found', 'fail');
+  renderResult(null);
+}
+
+const platesWrap = document.getElementById('platesWrap');
+const matrixTable = document.getElementById('matrixTable');
+const positionsPanel = document.getElementById('positionsPanel');
+
+function holeOffsetPx(plateEl, holeIndex) {
+  const holes = plateEl.querySelectorAll('.hole');
+  if (!holes[holeIndex]) return 0;
+  const plateRect = plateEl.getBoundingClientRect();
+  const holeRect = holes[holeIndex].getBoundingClientRect();
+  const plateCenter = plateRect.left + plateRect.width / 2;
+  const holeCenter = holeRect.left + holeRect.width / 2;
+  return plateCenter - holeCenter;
+}
+
+function renderPlates() {
+  const n = state.plateCount;
+  platesWrap.innerHTML = '';
+
+  const axis = document.createElement('div');
+  axis.className = 'axis';
+  platesWrap.appendChild(axis);
+
+  for (let i = n - 1; i >= 0; i--) {
+    const row = document.createElement('div');
+    row.className = 'plate-row';
+
+    const label = document.createElement('div');
+    label.className = 'plate-label';
+    label.textContent = (i + 1);
+    row.appendChild(label);
+
+    const plate = document.createElement('div');
+    plate.className = 'plate';
+    plate.dataset.plate = i;
+
+    const holes = document.createElement('div');
+    holes.className = 'holes';
+    for (let h = 0; h < HOLES; h++) {
+      const hole = document.createElement('div');
+      hole.className = 'hole';
+      hole.dataset.hole = h + 1;
+      hole.title = 'Hole ' + (h + 1);
+      hole.addEventListener('click', (e) => {
+        e.stopPropagation();
+        moveToHole(i, h + 1);
+      });
+      holes.appendChild(hole);
+    }
+    plate.appendChild(holes);
+    row.appendChild(plate);
+    platesWrap.appendChild(row);
+  }
+
+  requestAnimationFrame(() => {
+    applyPositions();
+    renderPositionsPanel();
+  });
+}
+
+function applyPositions() {
+  const plates = platesWrap.querySelectorAll('.plate');
+  plates.forEach((plate) => {
+    const i = parseInt(plate.dataset.plate, 10);
+    const holeIndex = state.pos[i] - 1;
+    const offset = holeOffsetPx(plate, holeIndex);
+    plate.style.transform = `translateX(${offset}px)`;
+    plate.querySelectorAll('.hole').forEach((h, idx) => {
+      h.classList.toggle('on-pin', idx === holeIndex);
+    });
+  });
+}
+
+function renderPositionsPanel() {
+  positionsPanel.innerHTML = '';
+  const n = state.plateCount;
+  for (let i = n - 1; i >= 0; i--) {
+    const row = document.createElement('div');
+    row.className = 'pos-row';
+    const name = document.createElement('div');
+    name.className = 'plate-name';
+    name.textContent = (i + 1);
+    row.appendChild(name);
+    for (let h = 1; h <= HOLES; h++) {
+      const btn = document.createElement('button');
+      btn.className = 'pos-btn' + (state.pos[i] === h ? ' active' : '');
+      btn.textContent = h;
+      btn.title = 'Plate ' + (i + 1) + ' → hole ' + h;
+      btn.addEventListener('click', () => moveToHole(i, h));
+      row.appendChild(btn);
+    }
+    positionsPanel.appendChild(row);
+  }
+}
+
+function moveToHole(plateIdx, targetHole) {
+  if (state.solving) return;
+  const delta = targetHole - state.pos[plateIdx];
+  if (delta === 0) return;
+
+  const step = delta > 0 ? 1 : -1;
+  let pos = state.pos.slice();
+  const steps = Math.abs(delta);
+  for (let s = 0; s < steps; s++) {
+    const np = tryMove(pos, state.links, plateIdx, step);
+    if (!np) { flashError(); return; }
+    pos = np;
+  }
+  state.pos = pos;
+  applyPositions();
+  renderPositionsPanel();
+  updateSolveButtonState();
+}
+
+function flashError() {
+  const frame = document.querySelector('.lock-frame');
+  frame.style.boxShadow = 'inset 0 0 30px rgba(184,74,58,0.8), 0 6px 18px rgba(0,0,0,0.6)';
+  setTimeout(() => {
+    frame.style.boxShadow = 'inset 0 0 30px rgba(0,0,0,0.8), 0 6px 18px rgba(0,0,0,0.6)';
+  }, 250);
+}
+
+function renderMatrix() {
+  const n = state.plateCount;
+  matrixTable.innerHTML = '';
+
+  const thead = document.createElement('thead');
+  const trh = document.createElement('tr');
+  const corner = document.createElement('th');
+  corner.textContent = '↓A / B→';
+  corner.style.fontSize = '11px';
+  trh.appendChild(corner);
+  for (let j = 0; j < n; j++) {
+    const th = document.createElement('th');
+    th.textContent = (j + 1);
+    trh.appendChild(th);
+  }
+  thead.appendChild(trh);
+  matrixTable.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  for (let i = 0; i < n; i++) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('th');
+    th.textContent = (i + 1);
+    tr.appendChild(th);
+    for (let j = 0; j < n; j++) {
+      const td = document.createElement('td');
+      const btn = document.createElement('button');
+      btn.className = 'cell-btn';
+      if (i === j) {
+        btn.classList.add('self');
+        btn.textContent = '—';
+        btn.disabled = true;
+      } else {
+        const v = state.links[i][j];
+        if (v === 1) {
+          btn.classList.add('sync');
+          btn.innerHTML =
+            '<span class="arrow">' + SVG_ARROW_RIGHT_SMALL + '</span>' +
+            '<span class="arrow">' + SVG_ARROW_RIGHT_SMALL + '</span>';
+        } else if (v === -1) {
+          btn.classList.add('async');
+          btn.innerHTML =
+            '<span class="arrow">' + SVG_ARROW_RIGHT_SMALL + '</span>' +
+            '<span class="arrow">' + SVG_ARROW_LEFT_SMALL + '</span>';
+        } else {
+          btn.textContent = '·';
+        }
+        btn.title = 'Initiator ' + (i+1) + ' → driven ' + (j+1);
+        btn.addEventListener('click', () => {
+          const cur = state.links[i][j];
+          let next;
+          if (cur === 0) next = 1;
+          else if (cur === 1) next = -1;
+          else next = 0;
+          state.links[i][j] = next;
+          renderMatrix();
+        });
+      }
+      td.appendChild(btn);
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  matrixTable.appendChild(tbody);
+}
+
+let timerStart = 0;
+let timerInterval = null;
+
+function updateStats(count) {
+  document.getElementById('statCount').textContent = count;
+}
+function startTimer() {
+  timerStart = performance.now();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    const t = (performance.now() - timerStart) / 1000;
+    document.getElementById('statTime').textContent = t.toFixed(2);
+  }, 50);
+}
+function stopTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  const t = (performance.now() - timerStart) / 1000;
+  document.getElementById('statTime').textContent = t.toFixed(2);
+}
+function setStatus(text, cls) {
+  const el = document.getElementById('statStatus');
+  el.textContent = text;
+  el.className = 'badge ' + (cls || '');
+}
+
+// English plural: 1 time, 2 times, 5 times…
+function pluralRaz(n) {
+  return n === 1 ? 'time' : 'times';
+}
+
+function renderResult(groups) {
+  const box = document.getElementById('resultBox');
+  if (groups === null) {
+    box.innerHTML = '<div class="hint" style="color:#e88a7a;">No solution found. Check links and positions.</div>';
+    return;
+  }
+  if (groups.length === 0) {
+    box.innerHTML = '<div class="hint" style="color:#a8e0a8;">The lock is already open — all plates are on the center hole.</div>';
+    return;
+  }
+
+  const arrowRight = '<span class="dir-box dir-right">' + SVG_ARROW_RIGHT_BIG + '</span>';
+  const arrowLeft  = '<span class="dir-box dir-left">'  + SVG_ARROW_LEFT_BIG  + '</span>';
+
+  let html = '<ul class="result-list">';
+  groups.forEach((g, idx) => {
+    const blocks = [];
+    for (const s of g.steps) {
+      const last = blocks[blocks.length - 1];
+      if (last && last.dir === s) last.count++;
+      else blocks.push({ dir: s, count: 1 });
+    }
+
+    const parts = blocks.map(b => {
+      const isLeft = b.dir > 0;
+      const word = isLeft ? 'left' : 'right';
+      const arrow = isLeft ? arrowLeft : arrowRight;
+      return `${arrow} ${word} ${b.count} ${pluralRaz(b.count)}`;
+    });
+
+    html += `<li><span class="step-num">${idx + 1}.</span> Plate <b>#${g.plate + 1}</b> ${parts.join(', ')}</li>`;
+  });
+  html += '</ul>';
+  html += `<div class="stats">Total groups: <b>${groups.length}</b> &nbsp;|&nbsp; Total shifts: <b>${groups.reduce((a,g)=>a+g.steps.length,0)}</b></div>`;
+  box.innerHTML = html;
+}
+
+function resetPositions() {
+  state.pos = new Array(state.plateCount).fill(CENTER);
+  applyPositions();
+  renderPositionsPanel();
+  updateSolveButtonState();
+}
+function resetLinks() {
+  state.links = initLinks(state.plateCount);
+  renderMatrix();
+}
+function updateSolveButtonState() {
+  document.getElementById('btnSolve').disabled = state.solving;
+  document.getElementById('btnStop').disabled = !state.solving;
+}
+
+function rebuildAll() {
+  state.pos = new Array(state.plateCount).fill(CENTER);
+  state.links = initLinks(state.plateCount);
+  renderPlates();
+  renderMatrix();
+  updateSolveButtonState();
+  document.getElementById('resultBox').innerHTML =
+    '<div class="hint">Press "Calculate" to find the shortest combination.</div>';
+  setStatus('idle', '');
+  document.getElementById('statCount').textContent = '0';
+  document.getElementById('statTime').textContent = '0.00';
+}
+
+document.getElementById('countButtons').addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-count]');
+  if (!btn) return;
+  const n = parseInt(btn.dataset.count, 10);
+  if (n === state.plateCount) return;
+  state.plateCount = n;
+  document.querySelectorAll('#countButtons button').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.count, 10) === n);
+  });
+  rebuildAll();
+});
+
+document.getElementById('btnResetPos').addEventListener('click', resetPositions);
+document.getElementById('btnClearLinks').addEventListener('click', resetLinks);
+
+document.getElementById('btnSolve').addEventListener('click', () => {
+  startSolve();
+});
+
+document.getElementById('btnStop').addEventListener('click', () => {
+  if (!state.solving) return;
+  state.stopFlag = true;
+  setStatus('stopping…', 'fail');
+});
+
+window.addEventListener('resize', () => applyPositions());
+
+rebuildAll();
+</script>
+</body>
+</html>
