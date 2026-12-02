@@ -1,8 +1,73 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<title>Калькулятор взлома замков</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ================= SEO: базовые ================= -->
+  <title>Калькулятор взлома замков Gothic 1 Remake — решение комбинаций</title>
+  <meta name="description" content="Онлайн-калькулятор взлома замков для Gothic 1 Remake: находит кратчайшую комбинацию сдвигов параллельных пластин с учётом связей. Решение за секунды, бесплатно, без регистрации.">
+  <meta name="keywords" content="gothic 1 remake взлом замков, gothic 1 remake lockpick, калькулятор взлома замков, gothic взлом пластины, комбинации замок gothic, gothic lockpick calculator, lock breaking, parallel plates puzzle, gothic 1 r замки, решение замков gothic, взлом замков калькулятор, gothic remake lock, как взломать замок gothic, gothic 1 remake parallel plates, gothic lock puzzle, gothic 1 r lockbreaker, gothic взлом комбинации, калькулятор замков gothic, gothic lockpick solver">
+  <meta name="author" content="xji0p">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <meta name="yandex" content="index, follow">
+  <meta name="language" content="Russian">
+  <meta name="rating" content="general">
+  <meta name="theme-color" content="#1a1613">
+  <link rel="canonical" href="https://xji0p.github.io/lock-breaker/">
+  <link rel="alternate" hreflang="ru" href="https://xji0p.github.io/lock-breaker/">
+  <link rel="alternate" hreflang="x-default" href="https://xji0p.github.io/lock-breaker/">
+
+  <!-- ================= Open Graph (VK, Telegram, Facebook) ================= -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lock Breaker — калькулятор взлома замков">
+  <meta property="og:title" content="Калькулятор взлома замков Gothic 1 Remake">
+  <meta property="og:description" content="Найдите кратчайшую комбинацию сдвигов пластин с учётом связей. Бесплатный онлайн-инструмент для Gothic 1 Remake.">
+  <meta property="og:url" content="https://xji0p.github.io/lock-breaker/">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- ================= Twitter Card ================= -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Калькулятор взлома замков Gothic 1 Remake">
+  <meta name="twitter:description" content="Кратчайшая комбинация сдвигов параллельных пластин с учётом связей.">
+
+  <!-- ================= Мобильные ================= -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lock Breaker">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- ================= Иконка (emoji-замок) ================= -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+
+  <!-- ================= Schema.org (JSON-LD) ================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Калькулятор взлома замков Gothic 1 Remake",
+    "alternateName": "Lock Breaker",
+    "url": "https://xji0p.github.io/lock-breaker/",
+    "description": "Онлайн-калькулятор комбинаций для взлома замков в Gothic 1 Remake. Находит кратчайшую последовательность сдвигов параллельных пластин с учётом связей.",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "RUB"
+    },
+    "inLanguage": "ru",
+    "author": {
+      "@type": "Person",
+      "name": "xji0p",
+      "url": "https://github.com/xji0p"
+    }
+  }
+  </script>
+
 <style>
   :root {
     --bg: #1a1613;
@@ -519,7 +584,7 @@ class MinHeap {
 
 // ---------- Чанковый поиск Дейкстры ----------
 const CHUNK_NODES = 500;
-const MAX_MEMORY = 1000000;
+const MAX_MEMORY = 2000000;
 const MAX_TIME_MS = 30000;
 
 let activeSearch = null;
@@ -540,6 +605,17 @@ function reconstructPath(foundNode) {
   return { path: path, groups: groups };
 }
 
+// Кодирование состояния (positions, lastPlate) в одно целое число.
+// positions кодируются в base-7 (0..6 для позиций 1..7),
+// затем lastPlate (0..7, где -1 → 0, 0 → 1, ..., N-1 → N).
+// Для N=7 максимум: 7^7 * 8 = 6 588 344 — укладывается в Number с запасом.
+function encodeState(positions, lastPlate, n) {
+  let code = 0;
+  for (let i = 0; i < n; i++) {
+    code = code * 7 + (positions[i] - 1);
+  }
+  return code * 8 + (lastPlate + 1);
+}
 function startSolve() {
   if (state.solving) return;
   state.solving = true;
@@ -556,7 +632,8 @@ function startSolve() {
     return;
   }
 
-  const startKey = state.pos.join(',') + '|-1';
+  const n = state.pos.length;
+  const startCode = encodeState(state.pos, -1, n);
   const startNode = {
     positions: state.pos.slice(),
     lastPlate: -1,
@@ -564,7 +641,7 @@ function startSolve() {
     shifts: 0,
     parent: null,
     move: null,
-    key: startKey
+    code: startCode
   };
 
   activeSearch = {
@@ -576,7 +653,7 @@ function startSolve() {
     timer: null
   };
   activeSearch.heap.push(startNode);
-  activeSearch.best.set(startKey, startNode);
+  activeSearch.best.set(startCode, startNode);
 
   scheduleChunk();
 }
@@ -598,7 +675,7 @@ function runChunk() {
     if (performance.now() - s.startTime > MAX_TIME_MS) { finishSolve(null, 'timeout'); return; }
 
     const node = s.heap.pop();
-    if (s.best.get(node.key) !== node) continue;  // устаревшая копия
+    if (s.best.get(node.code) !== node) continue;  // устаревшая копия
     s.processed++;
     processedThisTick++;
 
@@ -609,6 +686,11 @@ function runChunk() {
 
     for (let i = 0; i < n; i++) {
       for (const dir of [-1, 1]) {
+        // Pruning: ход, точно отменяющий последний ход, всегда возвращает
+        // в состояние родителя (позиции те же), но с shifts+2 и тем же
+        // числом групп — то есть строго хуже. Такой ход никогда не нужен.
+        if (node.move && node.move.plate === i && node.move.delta === -dir) continue;
+
         const next = tryMove(node.positions, state.links, i, dir);
         if (!next) continue;
 
@@ -616,8 +698,8 @@ function runChunk() {
         const nextGroups = isContinue ? node.groups : node.groups + 1;
         const nextShifts = node.shifts + 1;
 
-        const nextKey = next.join(',') + '|' + i;
-        const prev = s.best.get(nextKey);
+        const nextCode = encodeState(next, i, n);
+        const prev = s.best.get(nextCode);
 
         if (prev) {
           if (prev.groups < nextGroups) continue;
@@ -631,9 +713,9 @@ function runChunk() {
           shifts: nextShifts,
           parent: node,
           move: { plate: i, delta: dir },
-          key: nextKey
+          code: nextCode
         };
-        s.best.set(nextKey, nextNode);
+        s.best.set(nextCode, nextNode);
         s.heap.push(nextNode);
       }
     }
