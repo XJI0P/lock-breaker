@@ -389,16 +389,36 @@
 
   /* Узкие экраны — уменьшаем плитки и отверстия */
   @media (max-width: 600px) {
+    body { padding: 10px; }
+    h1 { font-size: 22px; letter-spacing: 1px; }
+    .subtitle { font-size: 13px; margin-bottom: 12px; }
+    .panel { padding: 10px; margin-bottom: 10px; }
+    .panel h2 { font-size: 14px; }
+    button { padding: 7px 12px; font-size: 13px; }
+    .hint { font-size: 11px; }
+    .stats { font-size: 12px; }
+    .result-list li { font-size: 13px; padding: 6px 8px; }
+
+    /* Замок и пластины */
+    .lock-frame { padding: 10px 4px; overflow-x: auto; overflow-y: hidden; }
+    .plate-row { padding-left: 22px; padding-right: 4px; }
+    .plate { min-width: 180px; max-width: 100%; width: 86%; height: 34px; }
+    .plate .holes { gap: 12px; }
+    .hole { width: 13px; height: 13px; }
+    .plate-label { font-size: 11px; width: 20px; padding: 2px 0; }
+
+    /* Панели позиций и связей */
+    .two-cols { grid-template-columns: 1fr; }
     .pos-btn { width: 34px; height: 32px; font-size: 13px; }
     .cell-btn { width: 34px; height: 32px; }
     .count-buttons button { min-width: 34px; height: 32px; font-size: 13px; }
     .pos-row { gap: 4px; }
     .pos-row .plate-name { width: 22px; font-size: 12px; }
-    .plate { min-width: 260px; }
-    .plate .holes { gap: 20px; }
-    .hole { width: 16px; height: 16px; }
-    .plate-label { font-size: 12px; width: 22px; }
     table.matrix th, table.matrix td { font-size: 11px; }
+
+    /* Переключатель языков */
+    .lang-switch { top: 6px; right: 6px; gap: 2px; }
+    .lang-switch a { padding: 2px 6px; font-size: 11px; }
   }
 </style>
 </head>
