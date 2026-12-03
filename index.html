@@ -99,6 +99,32 @@
   }
   .subtitle { font-size: 15px; color: #9a8a76; margin-bottom: 16px; font-style: italic; }
 
+  /* Language switcher */
+  .lang-switch {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    display: flex;
+    gap: 4px;
+    z-index: 100;
+  }
+  .lang-switch a {
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: rgba(42,34,28,0.9);
+    border: 1px solid #4a3f35;
+    color: #b8a890;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.15s;
+  }
+  .lang-switch a:hover { border-color: var(--accent); color: var(--text); }
+  .lang-switch a.active {
+    background: linear-gradient(180deg, #8a6a30, #6b4f20);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
   .layout {
     display: flex;
     flex-direction: column;
@@ -398,6 +424,8 @@
     .hint { font-size: 11px; }
     .stats { font-size: 12px; }
     .result-list li { font-size: 13px; padding: 6px 8px; }
+    .lang-switch { top: 8px; right: 8px; }
+    .lang-switch a { padding: 3px 7px; font-size: 12px; }
 
     /* Замок и пластины */
     .lock-frame { padding: 10px 4px; overflow-x: auto; overflow-y: hidden; }
@@ -423,6 +451,12 @@
 </style>
 </head>
 <body>
+
+<div class="lang-switch">
+  <a href="/lock-breaker/" class="active">RU</a>
+  <a href="/lock-breaker/en/">EN</a>
+  <a href="/lock-breaker/zh/">中文</a>
+</div>
 
 <h1>Калькулятор взлома замков</h1>
 <div class="subtitle">По мотивам взлома из Gothic 1 Remake</div>
